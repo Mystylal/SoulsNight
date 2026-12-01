@@ -8,9 +8,11 @@
 import SwiftUI
 
 struct ContentView: View {
+    @AppStorage("titleOn") var titleOn: Bool = true
+    @AppStorage("rowHeight") private var rowHeight = 84.0
     var body: some View {
         TabView {
-            InfoView()
+            InfoView(titleOn: titleOn, rowHeight: rowHeight)
                 .tabItem {
                     Label("Игры", systemImage: "gamecontroller")
                 }
@@ -18,7 +20,7 @@ struct ContentView: View {
                 .tabItem {
                     Label("Hello", systemImage: "hand.wave")
                 }
-            SettingsView()
+            SettingsView(titleOn: $titleOn, rowHeight: $rowHeight)
                 .tabItem {
                     Label("Настройки", systemImage: "gearshape")
                 }
