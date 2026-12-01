@@ -8,22 +8,24 @@
 import SwiftUI
 
 struct InfoView: View {
+    var titleOn: Bool
+    var rowHeight: Double
     var body: some View {
         NavigationView {
             List(postData) { post in
                 NavigationLink {
                     InfoDetails(post: post)
                 } label: {
-                    InfoRow(post: post)
-                        .padding(8)
+                    InfoRow(post: post, rowHeight: rowHeight)
+                        .padding(.horizontal, 8)
                         
                 }
             }
-            .navigationTitle("Souls Night")
+            .navigationTitle(titleOn ? "Souls Night" : "")
         }
     }
 }
 
 #Preview {
-    InfoView()
+    InfoView(titleOn: true, rowHeight: 84)
 }

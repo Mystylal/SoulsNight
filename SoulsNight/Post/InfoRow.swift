@@ -9,13 +9,13 @@ import SwiftUI
 
 struct InfoRow: View {
     let post: Post
-    
+    let rowHeight: Double
     var body: some View {
         HStack (spacing:12) {
             post.image
                 .resizable()
                 .scaledToFill()
-                .frame(width: 64, height: 84)
+                .frame(width: 64, height: min(84, CGFloat(rowHeight) - 16))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             
             Text(post.title)
@@ -24,6 +24,7 @@ struct InfoRow: View {
                 .padding(.leading, 8)
                 
         }
+        .frame(minHeight: CGFloat(rowHeight))
     }
 }
 
