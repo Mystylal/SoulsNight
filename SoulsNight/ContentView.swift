@@ -10,15 +10,20 @@ import SwiftUI
 struct ContentView: View {
     @AppStorage("titleOn") var titleOn: Bool = true
     @AppStorage("rowHeight") private var rowHeight = 84.0
+    @AppStorage("bonusUnlocked") private var bonusUnlocked: Bool = false
+    
+    private var visibleBonus: [Post] {
+        bonusUnlocked ? postData + [bonusPost] : postData
+    }
     var body: some View {
         TabView {
-            InfoView(titleOn: titleOn, rowHeight: rowHeight)
+            InfoView(titleOn: titleOn, rowHeight: rowHeight, posts: visibleBonus)
                 .tabItem {
                     Label("Игры", systemImage: "gamecontroller")
                 }
-            HelloView()
+            QuizView(bonusUnlocked: $bonusUnlocked)
                 .tabItem {
-                    Label("Hello", systemImage: "hand.wave")
+                    Label("Викторина", systemImage: "questionmark.circle")
                 }
             SettingsView(titleOn: $titleOn, rowHeight: $rowHeight)
                 .tabItem {

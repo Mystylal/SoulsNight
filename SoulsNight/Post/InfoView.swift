@@ -10,9 +10,10 @@ import SwiftUI
 struct InfoView: View {
     var titleOn: Bool
     var rowHeight: Double
+    let posts: [Post]
     var body: some View {
         NavigationView {
-            List(postData) { post in
+            List(posts) { post in
                 NavigationLink {
                     InfoDetails(post: post)
                 } label: {
@@ -27,5 +28,5 @@ struct InfoView: View {
 }
 
 #Preview {
-    InfoView(titleOn: true, rowHeight: 84)
+    InfoView(titleOn: true, rowHeight: 84, posts: postData)
 }

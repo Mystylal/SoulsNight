@@ -39,3 +39,10 @@ let postData: [Post] = [
         image: Image("lies-of-p")
     ),
 ]
+
+let bonusPost = Post(
+    title: "Demon's Souls",
+    description: "Отправляйтесь в Болетарию и сразитесь с демонами, захватившими королевство.",
+    image: Image("demons-souls")
+)
+
