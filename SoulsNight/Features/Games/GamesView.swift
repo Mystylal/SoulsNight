@@ -7,17 +7,17 @@
 
 import SwiftUI
 
-struct InfoView: View {
+struct GamesView: View {
     var titleOn: Bool
     var rowHeight: Double
-    let posts: [Post]
+    let posts: [Game]
     var body: some View {
         NavigationView {
             List(posts) { post in
                 NavigationLink {
-                    InfoDetails(post: post)
+                    GameDetailsView(post: post)
                 } label: {
-                    InfoRow(post: post, rowHeight: rowHeight)
+                    GameRow(post: post, rowHeight: rowHeight)
                         .padding(.horizontal, 8)
                         
                 }
@@ -28,5 +28,5 @@ struct InfoView: View {
 }
 
 #Preview {
-    InfoView(titleOn: true, rowHeight: 84, posts: postData)
+    GamesView(titleOn: true, rowHeight: 84, posts: postData)
 }

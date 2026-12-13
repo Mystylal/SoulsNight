@@ -7,13 +7,13 @@
 
 import SwiftUI
 
-struct InfoDetails: View {
-    let post: Post
+struct GameDetailsView: View {
+    let post: Game
     
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                post.image
+                Image(post.imageName)
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 360)

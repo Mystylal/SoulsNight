@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-struct InfoRow: View {
-    let post: Post
+struct GameRow: View {
+    let post: Game
     let rowHeight: Double
     var body: some View {
         HStack (spacing:12) {
-            post.image
+            Image(post.imageName)
                 .resizable()
                 .scaledToFill()
                 .frame(width: 64, height: min(84, CGFloat(rowHeight) - 16))

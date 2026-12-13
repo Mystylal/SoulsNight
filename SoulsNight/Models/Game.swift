@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-struct Post: Identifiable {
+struct Game: Identifiable {
     let id = UUID()
     let title: String
     let description: String
