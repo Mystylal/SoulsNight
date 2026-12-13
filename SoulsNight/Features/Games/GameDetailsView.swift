@@ -8,22 +8,22 @@
 import SwiftUI
 
 struct GameDetailsView: View {
-    let post: Game
+    let game: Game
     
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Image(post.imageName)
+                Image(game.imageName)
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 360)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .frame(maxWidth: .infinity)
                 
-                Text(post.title)
+                Text(game.title)
                     .font(.title.bold())
                 
-                Text(post.description)
+                Text(game.description)
                     
             }
             .padding(16)

@@ -8,17 +8,17 @@
 import SwiftUI
 
 struct GameRow: View {
-    let post: Game
+    let game: Game
     let rowHeight: Double
     var body: some View {
         HStack (spacing:12) {
-            Image(post.imageName)
+            Image(game.imageName)
                 .resizable()
                 .scaledToFill()
                 .frame(width: 64, height: min(84, CGFloat(rowHeight) - 16))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             
-            Text(post.title)
+            Text(game.title)
                 .font(.headline)
                 .lineLimit(2)
                 .padding(.leading, 8)

@@ -37,8 +37,8 @@ struct SettingsView: View {
                         isChanging = edit
                     }
                         .accessibilityLabel("Высота строки")
-                    if isChanging, let post = postData.first {
-                        InfoRow(post: post, rowHeight: rowHeight)
+                    if isChanging, let game = gameData.first {
+                        GameRow(game: game, rowHeight: rowHeight)
                     }
                 }
            }

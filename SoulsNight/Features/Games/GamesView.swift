@@ -8,25 +8,32 @@
 import SwiftUI
 
 struct GamesView: View {
+    @Bindable var viewModel: GamesViewModel
     var titleOn: Bool
     var rowHeight: Double
-    let posts: [Game]
     var body: some View {
         NavigationView {
-            List(posts) { post in
+            List(viewModel.filteredGames) { game in
                 NavigationLink {
-                    GameDetailsView(post: post)
+                    GameDetailsView(game: game)
                 } label: {
-                    GameRow(post: post, rowHeight: rowHeight)
+                    GameRow(game: game, rowHeight: rowHeight)
                         .padding(.horizontal, 8)
                         
                 }
             }
+            .overlay {
+                if viewModel.filteredGames.isEmpty {
+                    ContentUnavailableView.search(text: viewModel.searchText)
+                }
+            }
             .navigationTitle(titleOn ? "Souls Night" : "")
+            .searchable(text: $viewModel.searchText,
+                        prompt: "Поиск игр")
         }
     }
 }
 
 #Preview {
-    GamesView(titleOn: true, rowHeight: 84, posts: postData)
+    GamesView(viewModel: GamesViewModel(games: gameData),titleOn: true, rowHeight: 84)
 }

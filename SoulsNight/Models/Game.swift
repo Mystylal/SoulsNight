@@ -6,11 +6,11 @@
 //
 
 import Foundation
-import SwiftUI
 
 struct Game: Identifiable {
-    let id = UUID()
+    let id: String
     let title: String
     let description: String
-    let image: Image
+    let imageName: String
+    let steamAppID:  String?
 }
