@@ -22,6 +22,7 @@ struct ContentView: View {
                     Label("Настройки", systemImage: "gearshape")
                 }
         }
+        .tint(AppColors.accent)
     }
 }
 
