@@ -9,15 +9,13 @@ import SwiftUI
 
 struct GamesView: View {
     @Bindable var viewModel: GamesViewModel
-    var titleOn: Bool
-    var rowHeight: Double
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List(viewModel.filteredGames) { game in
                 NavigationLink {
                     GameDetailsView(game: game)
                 } label: {
-                    GameRow(game: game, rowHeight: rowHeight)
+                    GameRow(game: game)
                 }
                 .listRowBackground(Color.clear)
                 .listRowSeparatorTint(AppColors.divider)
@@ -33,7 +31,7 @@ struct GamesView: View {
                     ContentUnavailableView.search(text: viewModel.searchText)
                 }
             }
-            .navigationTitle(titleOn ? "SoulsNight" : "")
+            .navigationTitle("SoulsNight")
             .searchable(text: $viewModel.searchText,
                         prompt: "Поиск игр")
         }
@@ -41,5 +39,5 @@ struct GamesView: View {
 }
 
 #Preview {
-    GamesView(viewModel: GamesViewModel(games: gameData),titleOn: true, rowHeight: 84)
+    GamesView(viewModel: GamesViewModel(games: gameData))
 }

@@ -13,9 +13,12 @@ protocol AuthServiceProtocol {
     func signUp(email: String, password: String) async throws
     func signOut() throws
     func resetPassword(email: String) async throws
+    func observeAuthState(_ completion: @escaping (Bool) -> Void)
+    func stopObservingAuthState()
 }
 
 final class AuthService: AuthServiceProtocol {
+    private var authStateHandle: NSObjectProtocol?
     func signIn(email: String, password: String) async throws {
         try await Auth.auth().signIn(withEmail: email, password: password)
     }
@@ -30,5 +33,18 @@ final class AuthService: AuthServiceProtocol {
     
     func resetPassword(email: String) async throws {
         try await Auth.auth().sendPasswordReset(withEmail: email)
+    }
+    
+    func observeAuthState(_ completion: @escaping (Bool) -> Void) {
+        stopObservingAuthState()
+        
+        authStateHandle = Auth.auth().addStateDidChangeListener {_,user in completion(user != nil)
+        }
+    }
+    
+    func stopObservingAuthState() {
+        guard let authStateHandle else { return }
+        Auth.auth().removeStateDidChangeListener(authStateHandle)
+        self.authStateHandle = nil
     }
 }

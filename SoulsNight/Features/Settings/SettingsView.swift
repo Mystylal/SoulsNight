@@ -8,45 +8,66 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @Environment(\.colorScheme) private var colorScheme
-    @Binding var titleOn: Bool
-    @Binding var rowHeight: Double
-    @State private var isChanging = false
+    @Environment(SessionViewModel.self) private var sessionViewModel
+    @AppStorage("appTheme") private var appTheme: AppTheme = .system
+    private var appVersion: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "-" }
     var body: some View {
        NavigationView {
             Form {
-                Section("Оформление") {
-                    Picker("Тема", selection: .constant("Системная")) {
-                        Text("Системная").tag("Системная")
-                        Text("Светлая").tag("Светлая")
-                        Text("Темная").tag("Темная")
-                    }
-                    Text(colorScheme == .dark ? "Dark Theme enabled" : "Light Theme enabled")
-                    
-                    Toggle("Показывать обложки", isOn: .constant(true))
-                }
-                Section("Высоты строки") {
-                    
-                    Toggle("Показывать заголовок", isOn: $titleOn)
-                    if titleOn {
-                        Text("Navigation title enabled")
-                    }
-                    Text("16")
-                    Slider(value: $rowHeight, in: 84...114, step: 1) {
-                        edit in
-                        isChanging = edit
-                    }
-                        .accessibilityLabel("Высота строки")
-                    if isChanging, let game = gameData.first {
-                        GameRow(game: game, rowHeight: rowHeight)
-                    }
-                }
-           }
-            .navigationTitle(Text("Настройки"))
+                appearanceSection
+                aboutSection
+                accountSection
+            }
+            .scrollContentBackground(.hidden)
+            .background(AppColors.background)
+            .navigationTitle("Настройки")
         }
+    }
+    
+    private var appearanceSection: some View {
+        Section("Оформление"){
+            Picker(selection: $appTheme){
+                ForEach(AppTheme.allCases, id: \.self) { theme in
+                    Text(theme.title)
+                        .tag(theme)
+                }
+            } label: {
+                Label("Тема", systemImage: "circle.lefthalf.filled")
+            }
+        }
+        .listRowBackground(AppColors.surface)
+    }
+    
+    private var aboutSection: some View {
+        Section("О приложении"){
+            LabeledContent{
+                Text(appVersion)
+                    .foregroundStyle(AppColors.secondaryText)
+            } label: {
+                Label("Версия", systemImage: "info.circle")
+            }
+        }
+        .listRowBackground(AppColors.surface)
+    }
+    
+    private var accountSection: some View {
+        Section{
+            Button(role: .destructive) {
+                sessionViewModel.signOut()
+            } label: {
+                Label("Выйти из аккаунта", systemImage: "rectangle.portrait.and.arrow.right")
+            }
+            if let error = sessionViewModel.errorMessage {
+                Text(error)
+                    .foregroundStyle(AppColors.accent)
+                    
+            }
+        }
+        .listRowBackground(AppColors.surface)
     }
 }
 
 #Preview {
-    SettingsView(titleOn: .constant(true), rowHeight: .constant(84))
+    SettingsView()
+        .environment(SessionViewModel(authService: AuthService()))
 }

@@ -9,7 +9,6 @@ import SwiftUI
 
 struct GameRow: View {
     let game: Game
-    let rowHeight: Double
     var body: some View {
         HStack (spacing: AppSpacing.medium) {
             Image(game.imageName)
@@ -37,7 +36,6 @@ struct GameRow: View {
             Spacer(minLength: 0)
                 
         }
-        .frame(minHeight: CGFloat(rowHeight))
         .padding(.vertical, AppSpacing.xSmall)
     }
 }

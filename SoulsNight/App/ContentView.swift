@@ -8,16 +8,14 @@
 import SwiftUI
 
 struct ContentView: View {
-    @AppStorage("titleOn") var titleOn: Bool = true
-    @AppStorage("rowHeight") private var rowHeight = 84.0
     @State private var gamesViewModel = GamesViewModel(games: gameData)
     var body: some View {
         TabView {
-            GamesView(viewModel: gamesViewModel,titleOn: titleOn, rowHeight: rowHeight)
+            GamesView(viewModel: gamesViewModel)
                 .tabItem {
                     Label("Игры", systemImage: "gamecontroller")
                 }
-            SettingsView(titleOn: $titleOn, rowHeight: $rowHeight)
+            SettingsView()
                 .tabItem {
                     Label("Настройки", systemImage: "gearshape")
                 }
