@@ -9,13 +9,14 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var gamesViewModel = GamesViewModel(games: gameData)
+    @State private var settingsViewModel = SettingsViewModel(authService: AuthService(), userService: UserService())
     var body: some View {
         TabView {
             GamesView(viewModel: gamesViewModel)
                 .tabItem {
                     Label("Игры", systemImage: "gamecontroller")
                 }
-            SettingsView()
+            SettingsView(viewModel: settingsViewModel)
                 .tabItem {
                     Label("Настройки", systemImage: "gearshape")
                 }
@@ -26,4 +27,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .environment(SessionViewModel(authService: AuthService()))
 }
