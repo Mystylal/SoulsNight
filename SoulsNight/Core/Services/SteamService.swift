@@ -13,10 +13,12 @@ protocol SteamServiceProtocol {
 
 final class SteamService: SteamServiceProtocol {
     private let networkClient: NetworkClientProtocol
+    private let authService: AuthServiceProtocol
     private let baseURL: URL
     
-    init (networkClient: NetworkClientProtocol, baseURL: URL) {
+    init (networkClient: NetworkClientProtocol,authService: AuthServiceProtocol ,baseURL: URL) {
         self.networkClient = networkClient
+        self.authService = authService
         self.baseURL = baseURL
     }
     
@@ -32,7 +34,10 @@ final class SteamService: SteamServiceProtocol {
         guard let url = components.url else {
             throw NetworkError.invalidURL
         }
-        let request = URLRequest(url: url)
+        let token = try await authService.fetchIdToken()
+        
+        var request = URLRequest(url: url)
+        request.setValue(token, forHTTPHeaderField: "X-Firebase-Token")
         return try await networkClient.fetch(request)
     }
 }

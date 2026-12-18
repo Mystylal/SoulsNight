@@ -10,6 +10,7 @@ import FirebaseAuth
 
 protocol AuthServiceProtocol {
     var currentUserId: String? { get }
+    func fetchIdToken() async throws -> String
     func signIn(email: String, password: String) async throws
     func signUp(email: String, password: String) async throws
     func signOut() throws
@@ -21,6 +22,12 @@ protocol AuthServiceProtocol {
 final class AuthService: AuthServiceProtocol {
     private var authStateHandle: NSObjectProtocol?
     var currentUserId: String? { Auth.auth().currentUser?.uid}
+    func fetchIdToken() async throws -> String {
+        guard let user = Auth.auth().currentUser else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        return try await user.getIDToken()
+    }
     func signIn(email: String, password: String) async throws {
         try await Auth.auth().signIn(withEmail: email, password: password)
     }
