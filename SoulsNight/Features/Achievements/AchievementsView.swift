@@ -9,6 +9,7 @@ import SwiftUI
 
 struct AchievementsView: View {
     @State var viewModel: AchievementsViewModel
+    @State private var selectedAchievement: Achievement?
     let appID: String
     var body: some View {
         Group {
@@ -23,9 +24,15 @@ struct AchievementsView: View {
                         .listRowSeparator(.hidden)
                         
                     ForEach(data.achievements){achievement in
-                        AchievementRow(achievement: achievement)
-                            .listRowBackground(Color.clear)
-                            .listRowSeparatorTint(AppColors.divider)
+                        Button{
+                            selectedAchievement = achievement
+                        } label: {
+                            AchievementRow(achievement: achievement)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparatorTint(AppColors.divider)
                     }
                 }
                 .listStyle(.plain)
@@ -42,6 +49,11 @@ struct AchievementsView: View {
         .background(AppColors.background)
         .navigationTitle("Достижения")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $selectedAchievement) { achievement in
+            AchievementDetailsView(achievement: achievement,appID: appID,viewModel: AchievementDetailsViewModel(hintService: HintService()))
+                .presentationDetents([.medium,.large])
+                .presentationDragIndicator(.visible)
+        }
         .task{
             await viewModel.loadAchievements(appID: appID)
         }
