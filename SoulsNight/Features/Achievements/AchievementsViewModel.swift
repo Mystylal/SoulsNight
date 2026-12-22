@@ -38,7 +38,7 @@ final class AchievementsViewModel {
             let achievements = try await steamService.fetchAchievements(steamID: steamID, appID: appID)
             state = .loaded(achievements)
         } catch {
-            state = .failure(error.localizedDescription)
+            state = .failure("Не удалось загрузить достижения. Проверьте подключение к интернету и попробуйте снова")
         }
     }
 }

@@ -111,7 +111,7 @@ struct AuthView: View {
                 .font(AppFonts.body)
                 .foregroundStyle(AppColors.accent)
         case .passwordResetSent:
-            Text("Если аккаунт существует, письмо для восстановления пароля")
+            Text("Если аккаунт существует, письмо для восстановления пароля отправлено на вашу почту")
                 .font(AppFonts.body)
                 .foregroundStyle(AppColors.secondaryText)
                 .multilineTextAlignment(.center)
