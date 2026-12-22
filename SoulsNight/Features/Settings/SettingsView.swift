@@ -32,7 +32,7 @@ struct SettingsView: View {
                     }
                 }
             } message: {
-                Text("Для отслеживания достижений потребуется повторнно указать Steam ID.")
+                Text("Для отслеживания достижений потребуется повторно указать Steam ID.")
             }
             .task {
                 if viewModel.state == .initial {

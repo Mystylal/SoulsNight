@@ -9,7 +9,6 @@ import Foundation
 
 struct GameAchievements: Decodable {
     let gameName: String
-    let appId: String
     let total: Int
     let unlocked: Int
     let remaining: Int

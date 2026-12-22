@@ -10,9 +10,10 @@ import SwiftUI
 struct AchievementsView: View {
     @State var viewModel: AchievementsViewModel
     @State private var selectedAchievement: Achievement?
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let appID: String
     var body: some View {
-        Group {
+        ZStack {
             switch viewModel.state {
             case .initial, .loading:
                 ProgressView()
@@ -51,10 +52,12 @@ struct AchievementsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedAchievement) { achievement in
             AchievementDetailsView(achievement: achievement,appID: appID,viewModel: AchievementDetailsViewModel(hintService: HintService()))
-                .presentationDetents([.medium,.large])
+                .presentationDetents(
+                    sizeClass == .regular ? [.large] : [.medium, .large]
+                )
                 .presentationDragIndicator(.visible)
         }
-        .task{
+        .task(id: appID){
             await viewModel.loadAchievements(appID: appID)
         }
     }

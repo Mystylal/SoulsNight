@@ -21,10 +21,12 @@ struct AchievementDetailsView: View {
                     .foregroundStyle(AppColors.primaryText)
                     .multilineTextAlignment(.center)
 
-                Text(achievement.description)
-                    .font(AppFonts.body)
-                    .foregroundStyle(AppColors.secondaryText)
-                    .multilineTextAlignment(.center)
+                if !achievement.description.isEmpty{
+                    Text(achievement.description)
+                        .font(AppFonts.body)
+                        .foregroundStyle(AppColors.secondaryText)
+                        .multilineTextAlignment(.center)
+                }
 
                 achievementInfo
                 hintSection

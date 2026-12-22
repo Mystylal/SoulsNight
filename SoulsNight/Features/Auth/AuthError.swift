@@ -17,7 +17,7 @@ enum AuthError {
         
         switch errorCode {
         case .invalidEmail:
-            return "Некорректный адрес электронный почты"
+            return "Некорректный адрес электронной почты"
         case .invalidCredential, .wrongPassword, .userNotFound:
             return "Неверная почта или пароль"
         case .emailAlreadyInUse:

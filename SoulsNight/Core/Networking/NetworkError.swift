@@ -18,7 +18,7 @@ enum NetworkError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "Некоректный адрес"
+            return "Некоректный ответ сервера"
         case .invalidResponse:
             return "Некоректный ответ сервера"
         case .decodingError:

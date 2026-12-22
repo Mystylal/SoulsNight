@@ -20,19 +20,7 @@ struct GameRow: View {
                     RoundedRectangle(cornerRadius: AppRadius.small)
                         .stroke(AppColors.divider, lineWidth: 0.5)
                 }
-            
-            VStack(alignment: .leading, spacing: AppSpacing.small) {
-                Text(game.title)
-                    .font(AppFonts.subtitle)
-                    .foregroundStyle(AppColors.primaryText)
-                    .lineLimit(2)
-                
-                if game.steamAppID != nil {
-                    Label("Steam", systemImage: "gamecontroller")
-                        .font(AppFonts.caption)
-                        .foregroundStyle(AppColors.secondaryText)
-                }
-            }
+            GameInfoView(game: game)
             Spacer(minLength: 0)
                 
         }
