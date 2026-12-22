@@ -14,7 +14,7 @@ enum NetworkError: LocalizedError {
     case timeout
     case serverError(Int)
     case noInternetConnection
-    
+
     var errorDescription: String? {
         switch self {
         case .invalidURL:

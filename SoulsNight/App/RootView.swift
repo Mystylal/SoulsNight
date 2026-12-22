@@ -11,7 +11,7 @@ struct RootView: View {
     @State private var sessionViewModel = SessionViewModel(authService: AuthService())
     @State private var authViewModel = AuthViewModel(authService: AuthService())
     @AppStorage("appTheme") private var appTheme: AppTheme = .system
-    
+
     var body: some View {
         Group {
             switch sessionViewModel.isAuthenticated {
@@ -29,31 +29,31 @@ struct RootView: View {
             }
         }
         .preferredColorScheme(appTheme.colorScheme)
-        .onAppear{
+        .onAppear {
             sessionViewModel.observeAuthState()
         }
-        .onDisappear{
+        .onDisappear {
             sessionViewModel.stopObservingAuthState()
         }
     }
-    
+
     private var loadingView: some View {
-        ZStack{
+        ZStack {
             AppColors.background.ignoresSafeArea()
-            
-            VStack(spacing: AppSpacing.large){
+
+            VStack(spacing: AppSpacing.large) {
                 Image("SoulsNightLogo")
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: 280)
                     .accessibilityLabel("SoulsNight")
-                
+
                 ProgressView()
                     .tint(AppColors.accent)
             }
         }
     }
-        
+
 }
 
 #Preview {

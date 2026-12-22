@@ -12,5 +12,5 @@ struct Game: Identifiable {
     let title: String
     let description: String
     let imageName: String
-    let steamAppID:  String?
+    let steamAppID: String?
 }

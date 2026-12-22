@@ -14,21 +14,21 @@ final class SessionViewModel {
     private let authService: AuthServiceProtocol
     private(set) var isAuthenticated: Bool?
     private(set) var errorMessage: String?
-    
+
     init(authService: AuthServiceProtocol) {
         self.authService = authService
     }
-    
+
     func observeAuthState() {
-        authService.observeAuthState{ [weak self] isAuthenticated in
+        authService.observeAuthState { [weak self] isAuthenticated in
             self?.isAuthenticated = isAuthenticated
         }
     }
-    
+
     func stopObservingAuthState() {
         authService.stopObservingAuthState()
     }
-    
+
     func signOut() {
         do {
             try authService.signOut()

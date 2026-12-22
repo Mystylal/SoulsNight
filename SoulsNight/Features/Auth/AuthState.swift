@@ -7,7 +7,6 @@
 
 import Foundation
 
-
 enum AuthState: Equatable {
     case initial
     case loading
@@ -15,4 +14,3 @@ enum AuthState: Equatable {
     case passwordResetSent
     case failure(String)
 }
-

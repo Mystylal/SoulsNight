@@ -11,12 +11,12 @@ import Observation
 @Observable
 final class GamesViewModel {
     private let games: [Game]
-    
+
     var searchText = ""
-    
+
     var filteredGames: [Game] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        
+
         guard !query.isEmpty else {
             return games
         }
@@ -24,9 +24,8 @@ final class GamesViewModel {
             $0.title.localizedStandardContains(query)
         }
     }
-    
-    init (games: [Game]) {
+
+    init(games: [Game]) {
         self.games = games
     }
 }
-

@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum AchievementsState{
+enum AchievementsState {
     case initial
     case loading
     case loaded(GameAchievements)

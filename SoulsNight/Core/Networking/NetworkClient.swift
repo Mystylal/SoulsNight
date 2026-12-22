@@ -13,11 +13,11 @@ protocol NetworkClientProtocol {
 
 final class NetworkClient: NetworkClientProtocol {
     private let session: URLSession
-    
+
     init(session: URLSession = .shared) {
         self.session = session
     }
-    
+
     func fetch<T: Decodable>(_ request: URLRequest) async throws -> T {
         do {
             let (data, response) = try await session.data(for: request)

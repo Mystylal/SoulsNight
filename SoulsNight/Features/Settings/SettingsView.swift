@@ -14,7 +14,7 @@ struct SettingsView: View {
     @AppStorage("appTheme") private var appTheme: AppTheme = .system
     private var appVersion: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "-" }
     var body: some View {
-       NavigationStack{
+        NavigationStack {
             Form {
                 steamSection
                 appearanceSection
@@ -41,7 +41,7 @@ struct SettingsView: View {
             }
         }
     }
-    
+
     private var steamSection: some View {
         Section {
             if viewModel.state == .loading {
@@ -65,7 +65,7 @@ struct SettingsView: View {
                 }
                 .disabled(viewModel.steamID.isEmpty)
             }
-            
+
             if case .failure(let message) = viewModel.state {
                 Text(message)
                     .font(AppFonts.caption)
@@ -83,10 +83,10 @@ struct SettingsView: View {
         .disabled(viewModel.state == .loading)
         .listRowBackground(AppColors.surface)
     }
-    
+
     private var appearanceSection: some View {
-        Section("Оформление"){
-            Picker(selection: $appTheme){
+        Section("Оформление") {
+            Picker(selection: $appTheme) {
                 ForEach(AppTheme.allCases, id: \.self) { theme in
                     Text(theme.title)
                         .tag(theme)
@@ -97,10 +97,10 @@ struct SettingsView: View {
         }
         .listRowBackground(AppColors.surface)
     }
-    
+
     private var aboutSection: some View {
-        Section("О приложении"){
-            LabeledContent{
+        Section("О приложении") {
+            LabeledContent {
                 Text(appVersion)
                     .foregroundStyle(AppColors.secondaryText)
             } label: {
@@ -109,9 +109,9 @@ struct SettingsView: View {
         }
         .listRowBackground(AppColors.surface)
     }
-    
+
     private var accountSection: some View {
-        Section{
+        Section {
             Button(role: .destructive) {
                 sessionViewModel.signOut()
             } label: {
@@ -120,7 +120,7 @@ struct SettingsView: View {
             if let error = sessionViewModel.errorMessage {
                 Text(error)
                     .foregroundStyle(AppColors.accent)
-                    
+
             }
         }
         .listRowBackground(AppColors.surface)

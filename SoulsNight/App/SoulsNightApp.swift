@@ -9,12 +9,12 @@ import SwiftUI
 
 @main
 struct SoulsNightApp: App {
-  // register app delegate for Firebase setup
-  @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    // register app delegate for Firebase setup
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
 
-  var body: some Scene {
-    WindowGroup {
-        RootView()
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+        }
     }
-  }
 }

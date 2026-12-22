@@ -10,9 +10,9 @@ import SwiftUI
 struct GamesView: View {
     @Bindable var viewModel: GamesViewModel
     @Environment(\.horizontalSizeClass) private var sizeClass
-    
+
     private let columns = [
-        GridItem(.adaptive(minimum:220), spacing: AppSpacing.large, alignment: .top)
+        GridItem(.adaptive(minimum: 220), spacing: AppSpacing.large, alignment: .top)
     ]
     var body: some View {
         let games = viewModel.filteredGames
@@ -31,11 +31,12 @@ struct GamesView: View {
                 }
             }
             .navigationTitle("SoulsNight")
-            .searchable(text: $viewModel.searchText,
-                        prompt: "Поиск игр")
+            .searchable(
+                text: $viewModel.searchText,
+                prompt: "Поиск игр")
         }
     }
-    
+
     private func gameList(_ games: [Game]) -> some View {
         List(games) { game in
             NavigationLink {
@@ -47,26 +48,30 @@ struct GamesView: View {
             .listRowSeparatorTint(AppColors.divider)
             .alignmentGuide(.listRowSeparatorLeading) { _ in 0
             }
-            .listRowInsets(EdgeInsets(top: AppSpacing.small, leading: AppSpacing.large, bottom: AppSpacing.small, trailing: AppSpacing.large))
+            .listRowInsets(
+                EdgeInsets(
+                    top: AppSpacing.small, leading: AppSpacing.large, bottom: AppSpacing.small,
+                    trailing: AppSpacing.large))
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
     }
-    
+
     private func gamesGrid(_ games: [Game]) -> some View {
-        ScrollView{
+        ScrollView {
             LazyVGrid(
-                columns: columns, alignment: .leading, spacing: AppSpacing.xLarge) {
-                    ForEach(games) { game in
-                        NavigationLink {
-                            GameDetailsView(game: game)
-                        } label: {
-                            GameCard(game: game)
-                        }
-                        .buttonStyle(.plain)
+                columns: columns, alignment: .leading, spacing: AppSpacing.xLarge
+            ) {
+                ForEach(games) { game in
+                    NavigationLink {
+                        GameDetailsView(game: game)
+                    } label: {
+                        GameCard(game: game)
                     }
+                    .buttonStyle(.plain)
                 }
-                .padding(AppSpacing.large)
+            }
+            .padding(AppSpacing.large)
         }
     }
 }

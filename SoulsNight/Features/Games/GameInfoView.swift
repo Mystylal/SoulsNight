@@ -15,7 +15,7 @@ struct GameInfoView: View {
                 .font(AppFonts.subtitle)
                 .foregroundStyle(AppColors.primaryText)
                 .lineLimit(2)
-            
+
             if game.steamAppID != nil {
                 Label("Steam", systemImage: "gamecontroller")
                     .font(AppFonts.caption)

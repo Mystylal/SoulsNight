@@ -9,7 +9,7 @@ import SwiftUI
 
 struct GameDetailsView: View {
     let game: Game
-    
+
     var body: some View {
         ScrollView {
             VStack(spacing: AppSpacing.xLarge) {
@@ -18,46 +18,42 @@ struct GameDetailsView: View {
                 achievementsButton
                 gameDescription
             }
-            .frame(maxWidth:600)
+            .frame(maxWidth: 600)
             .padding(AppSpacing.large)
             .frame(maxWidth: .infinity)
         }
         .background(AppColors.background)
         .navigationBarTitleDisplayMode(.inline)
     }
-    
+
     private func makeAchievementsViewModel(url: URL) -> AchievementsViewModel {
-            let authService = AuthService()
-            let userService = UserService()
-            
-            let steamService = SteamService(
-                networkClient: NetworkClient(),
-                authService: authService,
-                baseURL: url
-            )
-            
-            return AchievementsViewModel(authService: authService, userService: userService, steamService: steamService)
+        let authService = AuthService()
+        let userService = UserService()
+
+        let steamService = SteamService(
+            networkClient: NetworkClient(),
+            authService: authService,
+            baseURL: url
+        )
+
+        return AchievementsViewModel(authService: authService, userService: userService, steamService: steamService)
     }
-    
+
     private var gameCover: some View {
         Image(game.imageName)
             .resizable()
             .scaledToFit()
-            .frame(maxHeight: 360)
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.large))
-            .overlay {
-                RoundedRectangle(cornerRadius: AppRadius.large)
-                    .stroke(AppColors.divider, lineWidth: 0.5)
-            }
+            .frame(maxHeight: 360)
     }
-    
+
     private var gameHeader: some View {
         VStack(spacing: AppSpacing.small) {
             Text(game.title)
                 .font(AppFonts.largeTitle)
                 .foregroundStyle(AppColors.primaryText)
                 .multilineTextAlignment(.center)
-            
+
             if game.steamAppID != nil {
                 Label("Steam", systemImage: "gamecontroller")
                     .font(AppFonts.body)
@@ -65,13 +61,13 @@ struct GameDetailsView: View {
             }
         }
     }
-        
+
     @ViewBuilder
     private var achievementsButton: some View {
         if let appID = game.steamAppID, let url = APIConfig.steamURL {
-            NavigationLink{
+            NavigationLink {
                 AchievementsView(
-                    viewModel: makeAchievementsViewModel(url: url) , appID: appID
+                    viewModel: makeAchievementsViewModel(url: url), appID: appID
                 )
             } label: {
                 Label("Достижения", systemImage: "trophy.fill")
@@ -84,13 +80,13 @@ struct GameDetailsView: View {
             .controlSize(.large)
         }
     }
-    
+
     private var gameDescription: some View {
-        VStack(alignment: .leading, spacing: AppSpacing.medium){
+        VStack(alignment: .leading, spacing: AppSpacing.medium) {
             Text("Об игре")
                 .font(AppFonts.subtitle)
                 .foregroundStyle(AppColors.primaryText)
-            
+
             Text(game.description)
                 .font(AppFonts.body)
                 .foregroundStyle(AppColors.secondaryText)
@@ -99,4 +95,3 @@ struct GameDetailsView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
-

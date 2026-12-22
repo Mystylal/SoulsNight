@@ -14,15 +14,15 @@ final class SettingsViewModel {
     private let authService: AuthServiceProtocol
     private let userService: UserServiceProtocol
     var steamID = ""
-    
+
     private(set) var savedSteamID: String?
     private(set) var state: SettingsState = .initial
-    
+
     init(authService: AuthServiceProtocol, userService: UserServiceProtocol) {
         self.authService = authService
         self.userService = userService
     }
-    
+
     func loadSteamID() async {
         guard state != .loading else { return }
         guard let userID = authService.currentUserId else {
@@ -30,7 +30,7 @@ final class SettingsViewModel {
             return
         }
         state = .loading
-        
+
         do {
             savedSteamID = try await userService.fetchSteamID(userID: userID)
             steamID = savedSteamID ?? ""
@@ -39,7 +39,7 @@ final class SettingsViewModel {
             state = .failure("Не удалось загрузить Steam ID")
         }
     }
-    
+
     func saveSteamID() async {
         guard state != .loading else { return }
         guard validateSteamID() else { return }
@@ -49,7 +49,7 @@ final class SettingsViewModel {
         }
         let id = steamID
         state = .loading
-        
+
         do {
             try await userService.saveSteamID(id, userID: userID)
             savedSteamID = id
@@ -58,7 +58,7 @@ final class SettingsViewModel {
             state = .failure("Не удалось сохранить Steam ID")
         }
     }
-    
+
     func deleteSteamID() async {
         guard state != .loading else { return }
         guard let userID = authService.currentUserId else {
@@ -66,7 +66,7 @@ final class SettingsViewModel {
             return
         }
         state = .loading
-        
+
         do {
             try await userService.deleteSteamID(userID: userID)
             savedSteamID = nil
@@ -76,15 +76,15 @@ final class SettingsViewModel {
             self.state = .failure("Не удалось удалить Steam ID")
         }
     }
-    
+
     private func validateSteamID() -> Bool {
         steamID = steamID.trimmingCharacters(in: .whitespacesAndNewlines)
-        
+
         guard !steamID.isEmpty else {
             state = .failure("Введите Steam ID")
             return false
         }
-        guard steamID.count == 17, steamID.allSatisfy({ $0.isNumber && $0.isASCII}) else {
+        guard steamID.count == 17, steamID.allSatisfy({ $0.isNumber && $0.isASCII }) else {
             state = .failure("Steam ID должен содержать 17 цифр")
             return false
         }

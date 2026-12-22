@@ -23,9 +23,9 @@ struct AchievementsView: View {
                     AchievementProgressView(data: data)
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
-                        
-                    ForEach(data.achievements){achievement in
-                        Button{
+
+                    ForEach(data.achievements) { achievement in
+                        Button {
                             selectedAchievement = achievement
                         } label: {
                             AchievementRow(achievement: achievement)
@@ -39,10 +39,13 @@ struct AchievementsView: View {
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
             case .steamNotLinked:
-                ContentUnavailableView("Steam ID не указан", systemImage: "gamecontroller", description: Text("Укажите Steam ID в настройках")
+                ContentUnavailableView(
+                    "Steam ID не указан", systemImage: "gamecontroller",
+                    description: Text("Укажите Steam ID в настройках")
                 )
             case .failure(let message):
-                ContentUnavailableView("Ошибка загрузки", systemImage: "exclamationmark.triangle", description: Text(message)
+                ContentUnavailableView(
+                    "Ошибка загрузки", systemImage: "exclamationmark.triangle", description: Text(message)
                 )
             }
         }
@@ -51,13 +54,16 @@ struct AchievementsView: View {
         .navigationTitle("Достижения")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedAchievement) { achievement in
-            AchievementDetailsView(achievement: achievement,appID: appID,viewModel: AchievementDetailsViewModel(hintService: HintService()))
-                .presentationDetents(
-                    sizeClass == .regular ? [.large] : [.medium, .large]
-                )
-                .presentationDragIndicator(.visible)
+            AchievementDetailsView(
+                achievement: achievement, appID: appID,
+                viewModel: AchievementDetailsViewModel(hintService: HintService())
+            )
+            .presentationDetents(
+                sizeClass == .regular ? [.large] : [.medium, .large]
+            )
+            .presentationDragIndicator(.visible)
         }
-        .task(id: appID){
+        .task(id: appID) {
             await viewModel.loadAchievements(appID: appID)
         }
     }

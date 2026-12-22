@@ -5,8 +5,8 @@
 //  Created by Mysty Mystylal on 14.12.2026.
 //
 
-import Foundation
 import FirebaseAuth
+import Foundation
 
 enum AuthError {
     static func message(for error: Error) -> String {
@@ -14,7 +14,7 @@ enum AuthError {
         guard nsError.domain == AuthErrors.domain, let errorCode = AuthErrorCode(rawValue: nsError.code) else {
             return "Неизвестная ошибка"
         }
-        
+
         switch errorCode {
         case .invalidEmail:
             return "Некорректный адрес электронной почты"

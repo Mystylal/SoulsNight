@@ -15,13 +15,13 @@ struct AchievementDetailsView: View {
         ScrollView {
             VStack(spacing: AppSpacing.large) {
                 achievementIcon
-                
+
                 Text(achievement.name)
                     .font(AppFonts.title)
                     .foregroundStyle(AppColors.primaryText)
                     .multilineTextAlignment(.center)
 
-                if !achievement.description.isEmpty{
+                if !achievement.description.isEmpty {
                     Text(achievement.description)
                         .font(AppFonts.body)
                         .foregroundStyle(AppColors.secondaryText)
@@ -30,21 +30,21 @@ struct AchievementDetailsView: View {
 
                 achievementInfo
                 hintSection
-                
+
             }
             .padding(AppSpacing.large)
         }
         .background(AppColors.background)
-        .task {await viewModel.loadHint(appID: appID, achievementID: achievement.id)}
+        .task { await viewModel.loadHint(appID: appID, achievementID: achievement.id) }
     }
 
     private var achievementIcon: some View {
-        AsyncImage(url:achievement.icon) {image in
+        AsyncImage(url: achievement.icon) { image in
             image
                 .resizable()
                 .scaledToFit()
         } placeholder: {
-            Image(systemName:"trophy")
+            Image(systemName: "trophy")
                 .foregroundStyle(AppColors.secondaryText)
         }
         .frame(width: 100, height: 100)
@@ -55,7 +55,7 @@ struct AchievementDetailsView: View {
         VStack(spacing: AppSpacing.medium) {
             LabeledContent(
                 "Статус",
-                value:achievement.achieved ? "Получено" : "Не получено"
+                value: achievement.achieved ? "Получено" : "Не получено"
             )
 
             if let rarity = achievement.rarity {
@@ -69,7 +69,7 @@ struct AchievementDetailsView: View {
         .background(AppColors.surface)
         .clipShape(RoundedRectangle(cornerRadius: AppRadius.large))
     }
-    
+
     @ViewBuilder
     private var hintSection: some View {
         switch viewModel.state {
@@ -95,7 +95,7 @@ struct AchievementDetailsView: View {
             Text(message)
                 .font(AppFonts.caption)
                 .foregroundStyle(AppColors.accent)
-            
+
         }
     }
 }

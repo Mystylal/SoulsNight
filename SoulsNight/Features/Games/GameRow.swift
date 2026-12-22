@@ -10,7 +10,7 @@ import SwiftUI
 struct GameRow: View {
     let game: Game
     var body: some View {
-        HStack (spacing: AppSpacing.medium) {
+        HStack(spacing: AppSpacing.medium) {
             Image(game.imageName)
                 .resizable()
                 .scaledToFill()
@@ -22,9 +22,8 @@ struct GameRow: View {
                 }
             GameInfoView(game: game)
             Spacer(minLength: 0)
-                
+
         }
         .padding(.vertical, AppSpacing.xSmall)
     }
 }
-

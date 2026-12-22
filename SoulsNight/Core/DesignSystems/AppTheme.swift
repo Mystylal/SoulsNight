@@ -11,7 +11,7 @@ enum AppTheme: String, CaseIterable {
     case system
     case light
     case dark
-    
+
     var title: String {
         switch self {
         case .system:
@@ -22,9 +22,9 @@ enum AppTheme: String, CaseIterable {
             return "Тёмная"
         }
     }
-    
+
     var colorScheme: ColorScheme? {
-        switch self{
+        switch self {
         case .system:
             return nil
         case .light:

@@ -10,7 +10,7 @@ import SwiftUI
 struct AuthView: View {
     @Bindable var viewModel: AuthViewModel
     @State private var isSignUp = false
-    
+
     var body: some View {
         ScrollView {
             VStack(spacing: AppSpacing.xLarge) {
@@ -30,7 +30,7 @@ struct AuthView: View {
         .tint(AppColors.accent)
         .scrollDismissesKeyboard(.interactively)
     }
-    
+
     private var header: some View {
         VStack(spacing: AppSpacing.medium) {
             Image("SoulsNightLogo")
@@ -40,7 +40,7 @@ struct AuthView: View {
                 .accessibilityLabel("SoulsNight")
         }
     }
-    
+
     private var authPicker: some View {
         Picker("Авторизация", selection: $isSignUp) {
             Text("Вход").tag(false)
@@ -52,11 +52,11 @@ struct AuthView: View {
         }
         .disabled(viewModel.state == .loading)
     }
-    
+
     private var inputFields: some View {
         VStack(spacing: AppSpacing.large) {
-            VStack(spacing: AppSpacing.large){
-                HStack(spacing: AppSpacing.medium){
+            VStack(spacing: AppSpacing.large) {
+                HStack(spacing: AppSpacing.medium) {
                     Image(systemName: "envelope")
                         .foregroundStyle(AppColors.secondaryText)
                     TextField("Электронная почта", text: $viewModel.email)
@@ -66,18 +66,18 @@ struct AuthView: View {
                         .autocorrectionDisabled()
                 }
                 Divider()
-                
-                HStack(spacing: AppSpacing.medium){
+
+                HStack(spacing: AppSpacing.medium) {
                     Image(systemName: "lock")
                         .foregroundStyle(AppColors.secondaryText)
                     SecureField("Пароль", text: $viewModel.password)
                         .textContentType(isSignUp ? .newPassword : .password)
                 }
-                
+
                 if isSignUp {
                     Divider()
-                    
-                    HStack(spacing: AppSpacing.medium){
+
+                    HStack(spacing: AppSpacing.medium) {
                         Image(systemName: "lock")
                             .foregroundStyle(AppColors.secondaryText)
                         SecureField("Повторите пароль", text: $viewModel.confirmPassword)
@@ -88,7 +88,7 @@ struct AuthView: View {
             .padding(AppSpacing.large)
             .background(AppColors.surface)
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.large))
-            
+
             if !isSignUp {
                 Button("Забыли пароль?") {
                     Task {
@@ -102,7 +102,7 @@ struct AuthView: View {
         .disabled(viewModel.state == .loading)
         .animation(.easeInOut(duration: 0.25), value: isSignUp)
     }
-    
+
     @ViewBuilder
     private var authMessage: some View {
         switch viewModel.state {
@@ -119,9 +119,9 @@ struct AuthView: View {
             EmptyView()
         }
     }
-    
+
     private var authButton: some View {
-        Button{
+        Button {
             Task {
                 if isSignUp {
                     await viewModel.signUp()

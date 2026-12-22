@@ -10,7 +10,7 @@ import SwiftUI
 struct GameCard: View {
     let game: Game
     var body: some View {
-        VStack(alignment: .leading,spacing: AppSpacing.small) {
+        VStack(alignment: .leading, spacing: AppSpacing.small) {
             Rectangle()
                 .fill(AppColors.surface)
                 .aspectRatio(3.0 / 4.0, contentMode: .fit)
@@ -21,7 +21,7 @@ struct GameCard: View {
                         .allowsHitTesting(false)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: AppRadius.large))
-            
+
             GameInfoView(game: game)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -30,6 +30,6 @@ struct GameCard: View {
 
 #Preview {
     GameCard(game: gameData[0])
-        .frame(width:220)
+        .frame(width: 220)
         .padding()
 }
