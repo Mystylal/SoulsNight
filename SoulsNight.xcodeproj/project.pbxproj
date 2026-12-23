@@ -6,13 +6,32 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4D95FA5330CF3EDA00C8BFF6 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 4D95FA5230CF3EDA00C8BFF6 /* FirebaseAuth */; };
+		4D95FA5530CF3EDA00C8BFF6 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D95FA5430CF3EDA00C8BFF6 /* FirebaseCore */; };
+		4D95FA5730CF3EDA00C8BFF6 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D95FA5630CF3EDA00C8BFF6 /* FirebaseFirestore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		4DD5811B30B9883A00103B29 /* SoulsNight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoulsNight.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4D95FA5C30CF418900C8BFF6 /* Exceptions for "SoulsNight" folder in "SoulsNight" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4DD5811A30B9883A00103B29 /* SoulsNight */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		4DD5811D30B9883A00103B29 /* SoulsNight */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4D95FA5C30CF418900C8BFF6 /* Exceptions for "SoulsNight" folder in "SoulsNight" target */,
+			);
 			path = SoulsNight;
 			sourceTree = "<group>";
 		};
@@ -23,6 +42,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4D95FA5530CF3EDA00C8BFF6 /* FirebaseCore in Frameworks */,
+				4D95FA5330CF3EDA00C8BFF6 /* FirebaseAuth in Frameworks */,
+				4D95FA5730CF3EDA00C8BFF6 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +87,9 @@
 			);
 			name = SoulsNight;
 			packageProductDependencies = (
+				4D95FA5230CF3EDA00C8BFF6 /* FirebaseAuth */,
+				4D95FA5430CF3EDA00C8BFF6 /* FirebaseCore */,
+				4D95FA5630CF3EDA00C8BFF6 /* FirebaseFirestore */,
 			);
 			productName = SoulsNight;
 			productReference = 4DD5811B30B9883A00103B29 /* SoulsNight.app */;
@@ -94,6 +119,9 @@
 			);
 			mainGroup = 4DD5811230B9883A00103B29;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4D95FA5130CF3EDA00C8BFF6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4DD5811C30B9883A00103B29 /* Products */;
 			projectDirPath = "";
@@ -256,6 +284,7 @@
 				DEVELOPMENT_TEAM = P58SWPPV46;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SoulsNight/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -288,6 +317,7 @@
 				DEVELOPMENT_TEAM = P58SWPPV46;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SoulsNight/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -332,6 +362,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4D95FA5130CF3EDA00C8BFF6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4D95FA5230CF3EDA00C8BFF6 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D95FA5130CF3EDA00C8BFF6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		4D95FA5430CF3EDA00C8BFF6 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D95FA5130CF3EDA00C8BFF6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		4D95FA5630CF3EDA00C8BFF6 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D95FA5130CF3EDA00C8BFF6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4DD5811330B9883A00103B29 /* Project object */;
 }
